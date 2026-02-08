@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 98.5%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 345 82% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 224 71% 4%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 172 66% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 345 82% 55%;
+    --chart-1: 345 82% 55%;
+    --chart-2: 172 66% 50%;
+    --chart-3: 220 14% 50%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-primary: 345 82% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 224 71% 4%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 345 82% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Subtle mesh gradient for page background */
+.mesh-gradient-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 5% 10%, hsla(340, 70%, 92%, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 95% 5%, hsla(210, 70%, 93%, 0.35) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 35% at 50% 90%, hsla(260, 50%, 94%, 0.2) 0%, transparent 45%),
+    hsl(var(--background));
+}
+
+/* Gradient fill for active tab triggers */
+[data-state="active"][data-style-active] {
+  background: linear-gradient(135deg, hsl(345, 82%, 55%), hsl(280, 65%, 58%)) !important;
+}
+
+/* Gradient virality bar */
+.virality-bar {
+  background: linear-gradient(90deg, hsl(280, 65%, 58%), hsl(345, 82%, 55%));
+}
